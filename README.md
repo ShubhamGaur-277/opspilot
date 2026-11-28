@@ -1,5 +1,7 @@
 # OpsPilot: an AI agent that triages support tickets, with a human in the loop
 
+![opspilot overview](docs/cover.png)
+
 OpsPilot reads each incoming support ticket, looks up the customer in the CRM, checks your internal policies, then classifies, tags, routes and drafts a reply, all by calling tools. A dashboard shows **every step the agent takes** as it happens: its reasoning, each tool call with inputs and outputs, and timings.
 
 Anything that moves money stops and waits. When the agent wants to issue a refund, the run pauses and a person approves or rejects it in the UI; refunds above a configurable limit are blocked outright.
