@@ -2,6 +2,8 @@
 
 ![opspilot overview](docs/cover.png)
 
+> **Live demo:** https://opspilot-demo-1h8z.onrender.com (free hosting: the first visit after a quiet spell can take about a minute to wake up). Runs in offline demo mode, so no AI keys or costs are involved.
+
 OpsPilot reads each incoming support ticket, looks up the customer in the CRM, checks your internal policies, then classifies, tags, routes and drafts a reply, all by calling tools. A dashboard shows **every step the agent takes** as it happens: its reasoning, each tool call with inputs and outputs, and timings.
 
 Anything that moves money stops and waits. When the agent wants to issue a refund, the run pauses and a person approves or rejects it in the UI; refunds above a configurable limit are blocked outright.
