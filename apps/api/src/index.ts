@@ -31,6 +31,7 @@ const app = await buildServer({
   runner,
   guard,
   corsOrigin: config.CORS_ORIGIN,
+  webDir: config.WEB_DIST_DIR,
   info: {
     provider: config.AI_PROVIDER,
     model: model.modelId,

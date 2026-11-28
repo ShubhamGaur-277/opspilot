@@ -1,3 +1,6 @@
+import fastifyStatic from "@fastify/static";
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
 import cors from "@fastify/cors";
 import Fastify, { type FastifyInstance, type FastifyReply } from "fastify";
 import { z } from "zod";
@@ -20,6 +23,8 @@ export interface ServerDeps {
   guard?: UsageGuard;
   corsOrigin: string;
   info: { provider: string; model: string; maxSteps: number; refundLimitUsd: number };
+  /** Directory of the built web app to serve (optional). */
+  webDir?: string;
   logger?: boolean;
 }
 
@@ -97,6 +102,16 @@ export async function buildServer(deps: ServerDeps): Promise<FastifyInstance> {
     await deps.store.reset();
     return { ok: true, tickets: (await deps.store.listTickets()).length };
   });
+
+  // Production: serve the built web app from the same origin, with SPA fallback for client routes.
+  const webDir = deps.webDir ? resolve(deps.webDir) : null;
+  if (webDir && existsSync(webDir)) {
+    await app.register(fastifyStatic, { root: webDir, wildcard: false });
+    app.setNotFoundHandler((req, reply) => {
+      if (req.method === "GET" && !req.url.startsWith("/api/")) return reply.sendFile("index.html");
+      return reply.code(404).send({ error: "Not found." });
+    });
+  }
 
   return app;
 }

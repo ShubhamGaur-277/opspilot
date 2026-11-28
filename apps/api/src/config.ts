@@ -16,6 +16,8 @@ const schema = z.object({
   PORT: z.coerce.number().int().default(3002),
   /** 127.0.0.1 for local dev; set 0.0.0.0 inside a container. */
   HOST: z.string().default("127.0.0.1"),
+  /** Built web app to serve from the API (production single-service deploys). */
+  WEB_DIST_DIR: z.string().optional(),
   CORS_ORIGIN: z.string().default("http://localhost:5174"),
 
   /** Hard cap on model turns per run, so a confused model can't loop forever. */

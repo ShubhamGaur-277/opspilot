@@ -1,0 +1,10 @@
+# Render Blueprint: free public demo. Offline mock agent only, so it costs nothing and needs no AWS keys.
+services:
+  - type: web
+    name: opspilot-demo
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: AI_PROVIDER
+        value: mock
